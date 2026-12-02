@@ -1,0 +1,14 @@
+DATAPULSE ANALYTICS REPORT
+--------------------------
+Total revenue: 976.00
+Number of transactions: 9
+Average transaction: 108.44
+
+REVENUE BY CATEGORY
+Electronics: 735.50 (75.4%)
+Food: 120.50 (12.3%)
+Clothing: 120.00 (12.3%)
+
+BEST PERFORMING CATEGORY
+Electronics: 735.50
+transaction: {'transaction_id': '6', 'customer_id': '', 'amount': '75.00', 'category': 'Clothing'} reason : Missing customer_id

@@ -1,0 +1,11 @@
+transaction_id,customer_id,amount,category
+1,101,120.50,Electronics
+2,102,45.00,Food
+3,101,80.00,Clothing
+4,103,200.00,Electronics
+5,104,15.50,Food
+6,,75.00,Clothing
+7,105,320.00,Electronics
+8,103,60.00,Food
+9,101,40.00,Clothing
+10,104,95.00,Electronics
