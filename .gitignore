@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 week1/
+datapulse/.env

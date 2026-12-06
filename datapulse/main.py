@@ -1,6 +1,8 @@
 from reports import save_report
+from database import get_transactions, get_revenue_by_category
 from data_loader import load_transactions
-transactions = load_transactions("data/transactions.csv")
+from database import get_transactions
+transactions = get_transactions()
 from analytics import (
     calculate_total_revenue,
     calculate_average_transaction,
@@ -22,7 +24,12 @@ for transaction in transactions:
 
 total_revenue = calculate_total_revenue(valid_transactions)
 average = calculate_average_transaction(valid_transactions)
-category_revenue = calculate_revenue_by_category(valid_transactions)
+category_results = get_revenue_by_category()
+
+category_revenue = {}
+
+for row in category_results:
+    category_revenue[row["category"]] = float(row["total_revenue"])
 
 print("\nRevenue by category:")
 
