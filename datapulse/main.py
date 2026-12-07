@@ -1,5 +1,5 @@
 from reports import save_report
-from database import get_transactions, get_revenue_by_category
+from database import get_transactions, get_revenue_by_category, get_customer_analysis
 from data_loader import load_transactions
 from database import get_transactions
 transactions = get_transactions()
@@ -56,3 +56,12 @@ save_report(
     highest_category,
     invalid_transactions
 )
+customer_results = get_customer_analysis()
+
+for customer in customer_results:
+    print(
+        f"Customer: {customer['customer_id']} | "
+        f"Total spent: {customer['total_spent']} | "
+        f"Transactions: {customer['transaction_count']} | "
+        f"Average: {customer['average_spent']}"
+    )

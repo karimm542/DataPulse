@@ -35,3 +35,17 @@ def get_revenue_by_category():
             """)
 
             return cursor.fetchall()
+def get_customer_analysis():
+    with connect_to_database() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT
+                    customer_id,
+                    SUM(amount) AS total_spent,
+                    COUNT(*) AS transaction_count,
+                    ROUND(AVG(amount), 2) AS average_spent
+                FROM transactions
+                GROUP BY customer_id
+                ORDER BY total_spent DESC
+            """)
+            return cursor.fetchall()
