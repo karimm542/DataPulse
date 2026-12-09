@@ -49,3 +49,33 @@ def get_customer_analysis():
                 ORDER BY total_spent DESC
             """)
             return cursor.fetchall()
+def save_products(products):
+    with connect_to_database() as connection:
+        with connection.cursor() as cursor:
+            for product in products:
+                cursor.execute(
+                    """
+                    INSERT INTO products (
+                        product_id,
+                        title,
+                        price,
+                        category,
+                        description
+                    )
+                    VALUES (%s, %s, %s, %s, %s)
+                    ON CONFLICT (product_id)
+                    DO UPDATE SET
+                        title = EXCLUDED.title,
+                        price = EXCLUDED.price,
+                        category = EXCLUDED.category,
+                        description = EXCLUDED.description,
+                        updated_at = CURRENT_TIMESTAMP
+                    """,
+                    (
+                        product["id"],
+                        product["title"],
+                        product["price"],
+                        product["category"],
+                        product["description"]
+                    )
+                )

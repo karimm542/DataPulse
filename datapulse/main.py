@@ -1,7 +1,15 @@
 from reports import save_report
-from database import get_transactions, get_revenue_by_category, get_customer_analysis
-from data_loader import load_transactions
-from database import get_transactions
+from database import (
+    get_transactions,
+    get_revenue_by_category,
+    save_products
+)
+from product_api import get_products, is_valid_product
+from analytics import (
+    calculate_total_revenue,
+    calculate_average_transaction,
+    is_valid_transaction
+)
 transactions = get_transactions()
 from analytics import (
     calculate_total_revenue,
@@ -56,12 +64,22 @@ save_report(
     highest_category,
     invalid_transactions
 )
-customer_results = get_customer_analysis()
+products = get_products()
 
-for customer in customer_results:
-    print(
-        f"Customer: {customer['customer_id']} | "
-        f"Total spent: {customer['total_spent']} | "
-        f"Transactions: {customer['transaction_count']} | "
-        f"Average: {customer['average_spent']}"
-    )
+valid_products = []
+invalid_products = []
+
+for product in products:
+    is_valid, reason = is_valid_product(product)
+
+    if is_valid:
+        valid_products.append(product)
+    else:
+        invalid_products.append({
+            "product": product,
+            "reason": reason
+        })
+save_products(valid_products)
+
+print("Valid products:", len(valid_products))
+print("Invalid products:", len(invalid_products))
