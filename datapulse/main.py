@@ -1,4 +1,5 @@
 from reports import save_report
+from customer_analytics import analyse_customers
 from database import (
     get_transactions,
     get_revenue_by_category,
@@ -80,6 +81,9 @@ for product in products:
             "reason": reason
         })
 save_products(valid_products)
+customer_analysis = analyse_customers(transactions)
 
+print("\nCustomer Analysis:")
+print(customer_analysis)
 print("Valid products:", len(valid_products))
 print("Invalid products:", len(invalid_products))
